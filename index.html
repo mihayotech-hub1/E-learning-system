@@ -1,0 +1,132 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Learning System - Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="mobile-container">
+        <header class="app-header">
+            <div class="menu-icon">&#9776;</div>
+            <div class="logo-area">
+                <h3>E-Learning</h3>
+                <p>Secondary School System</p>
+            </div>
+        </header>
+
+        <div class="screen-view">
+            <div class="hero-banner">
+                <h4>Study Smarter, Achieve More!</h4>
+                <p>Access notes, quizzes and more anytime.</p>
+                <button class="btn-learn">Learn More</button>
+            </div>
+
+            <div class="menu-section">
+                <h5>Main Menu</h5>
+                <!-- FIXED: This button now triggers the dashboard popup display -->
+                <div class="menu-item" onclick="toggleDashboard(true)" style="cursor: pointer;">📊 Dashboard (info) <span>&gt;</span></div>
+                <a href="physics.html" class="menu-item">⚛️ Physics <span class="score-badge" id="top-score-Physics">New</span></a>
+                <a href="chemistry.html" class="menu-item">🧪 Chemistry <span class="score-badge" id="top-score-Chemistry">New</span></a>
+                <a href="biology.html" class="menu-item">🧬 Biology <span class="score-badge" id="top-score-Biology">New</span></a>
+                <a href="maths.html" class="menu-item">📐 Mathematics <span class="score-badge" id="top-score-Mathematics">New</span></a>
+                <a href="quizzes.html" class="menu-item">❓ Quizzes <span>&gt;</span></a>
+            </div>
+
+            
+        </div>
+
+        <!-- NEW POPUP: Dashboard Stats Modal Overlay Overlay Layer -->
+        <div id="dashboard-modal" class="modal-overlay hidden">
+            <div class="modal-content">
+                <h4>📊 Student Dashboard</h4>
+                <p class="modal-subtext">Your highest recorded scores:</p>
+                
+                <div class="stat-row"><span>⚛️ Physics:</span> <strong id="dash-Physics">Not Attempted</strong></div>
+                <div class="stat-row"><span>🧪 Chemistry:</span> <strong id="dash-Chemistry">Not Attempted</strong></div>
+                <div class="stat-row"><span>🧬 Biology:</span> <strong id="dash-Biology">Not Attempted</strong></div>
+                <div class="stat-row"><span>📐 Mathematics:</span> <strong id="dash-Mathematics">Not Attempted</strong></div>
+                
+                <div class="modal-buttons">
+                    <button class="btn-reset" onclick="resetAllScores()">Reset Scores</button>
+                    <button class="btn-close" onclick="toggleDashboard(false)">Close Panel</button>
+                </div>
+            </div>
+        </div>
+
+        <nav class="bottom-nav">
+           
+            <a href="physics.html" class="nav-btn">➡️<br>Next</a>
+        </nav>
+    </div>
+
+    <!-- Script to Load and Show Scores dynamically -->
+    <!-- Master dashboard processor runtime script -->
+    <script>
+        // 1. GATEKEEPER SECURITY CHECK: Run immediately before rendering layouts
+        if (localStorage.getItem("isLoggedIn") !== "true") {
+            window.location.href = "login.html";
+        }
+
+        const subjects = ["Physics", "Chemistry", "Biology", "Mathematics"];
+
+        function loadScores() {
+            // Personalize the main welcome text using logged-in student session parameters
+            const loggedInName = localStorage.getItem("studentName") || "Student";
+            const welcomeHeader = document.querySelector(".hero-banner h4");
+            if (welcomeHeader) {
+                welcomeHeader.innerText = "Welcome back, " + loggedInName + "!";
+            }
+
+            subjects.forEach(sub => {
+                const topScore = localStorage.getItem("highScore_" + sub);
+                
+                // Update inline badges on home screen menu list items
+                const badge = document.getElementById("top-score-" + sub);
+                if (badge) {
+                    if (topScore) {
+                        badge.innerText = topScore + "/10";
+                        badge.style.background = "#22c55e";
+                        badge.style.color = "#ffffff";
+                    } else {
+                        badge.innerText = "New";
+                        badge.style.background = "#e5e7eb";
+                        badge.style.color = "#4b5563";
+                    }
+                }
+
+                // Update text lines inside the Dashboard overlay popup panel box
+                const dashLine = document.getElementById("dash-" + sub);
+                if (dashLine) {
+                    dashLine.innerText = topScore ? topScore + " / 10 Pass" : "Not Attempted";
+                    dashLine.style.color = topScore ? "#16a34a" : "#dc2626";
+                }
+            });
+        }
+
+        function toggleDashboard(show) {
+            const modal = document.getElementById("dashboard-modal");
+            if (show) {
+                loadScores(); 
+                modal.classList.remove("hidden");
+            } else {
+                modal.classList.add("hidden");
+            }
+        }
+
+        function resetAllScores() {
+            if (confirm("Are you sure you want to wipe out all quiz progress scores?")) {
+                subjects.forEach(sub => localStorage.removeItem("highScore_" + sub));
+                loadScores(); 
+                alert("Scores reset successfully!");
+            }
+        }
+
+        // Run data bindings automatically on canvas entry
+        window.onload = loadScores;
+    </script>
+    
+</body>
+</html>

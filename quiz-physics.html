@@ -1,0 +1,93 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Physics Quiz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="mobile-container">
+        <header class="sub-header">
+            <h3>Physics Quiz</h3>
+        </header>
+        
+        <div class="screen-view">
+            <!-- Questions load here -->
+            <div id="quiz-load-zone"></div>
+
+            <div class="quiz-actions">
+                <button class="btn-score" onclick="calculateScore()">SCORE</button>
+                <button class="btn-submit" onclick="submitAnswers()">Submit</button>
+            </div>
+        </div>
+
+        <nav class="bottom-nav">
+            <a href="quizzes.html" class="nav-btn">⬅️<br>Back</a>
+            <a href="index.html" class="nav-btn">🏠<br>Home</a>
+        </nav>
+    </div>
+
+    <script>
+        // Physics Questions Data Bank
+        const questions = [
+            { q: "What is the SI unit of electric resistance?", options: ["Volt", "Ohm", "Ampere"], correct: 1 },
+            { q: "Which instrument is used to measure electrical current?", options: ["Voltmeter", "Ammeter", "Barometer"], correct: 1 },
+            { q: "What type of lens is used to correct short-sightedness (myopia)?", options: ["Concave lens", "Convex lens", "Bifocal lens"], correct: 0 },
+            { q: "What is the method of heat transfer that does not require a material medium?", options: ["Conduction", "Convection", "Radiation"], correct: 2 },
+            { q: "What remains constant when light passes from one medium to another?", options: ["Speed", "Wavelength", "Frequency"], correct: 2 },
+            { q: "According to Newton's Second Law, force is equal to mass multiplied by what?", options: ["Velocity", "Acceleration", "Displacement"], correct: 1 },
+            { q: "What form of energy is stored in a compressed spring?", options: ["Kinetic energy", "Chemical energy", "Elastic potential energy"], correct: 2 },
+            { q: "Which of the following materials is an example of a good electrical insulator?", options: ["Copper", "Rubber", "Aluminum"], correct: 1 },
+            { q: "What type of wave is a sound wave traveling through air?", options: ["Longitudinal wave", "Transverse wave", "Electromagnetic wave"], correct: 0 },
+            { q: "What is the approximate acceleration due to gravity on the Earth's surface?", options: ["5.5 m/s²", "9.8 m/s²", "12.4 m/s²"], correct: 1 }
+        ];
+
+        // Safely find the load zone container
+        const container = document.getElementById('quiz-load-zone');
+        
+        if (container) {
+            container.innerHTML = ""; // Clear out anything old
+            
+            // Loop through each question to safely build HTML string blocks
+            questions.forEach((item, qIdx) => {
+                let choicesHTML = "";
+                
+                item.options.forEach((opt, oIdx) => { 
+                    choicesHTML += "<label class='option-row' style='display:block; margin:8px 0; cursor:pointer;'><input type='radio' name='q_" + qIdx + "' value='" + oIdx + "'> " + opt + "</label>"; 
+                });
+                
+                container.innerHTML += "<div class='question-block' style='background:#f9fafb; border:1px solid #e5e7eb; padding:12px; border-radius:8px; margin-bottom:12px;'><p><strong>Q" + (qIdx + 1) + ": " + item.q + "</strong></p>" + choicesHTML + "</div>";
+            });
+        }
+
+        function calculateScore() {
+            let score = 0;
+            questions.forEach((item, qIdx) => {
+                const choice = document.querySelector("input[name='q_" + qIdx + "']:checked");
+                if (choice && parseInt(choice.value) === item.correct) {
+                    score++;
+                }
+            });
+            alert("Your Score: " + score + " / " + questions.length);
+        }
+
+ function submitAnswers() { 
+    let score = 0;
+    questions.forEach((item, qIdx) => {
+        const choice = document.querySelector("input[name='q_" + qIdx + "']:checked");
+        if (choice && parseInt(choice.value) === item.correct) score++;
+    });
+    
+    // Save to system browser memory storage
+    const oldHigh = localStorage.getItem("highScore_Physics") || 0;
+    if (score > parseInt(oldHigh)) {
+        localStorage.setItem("highScore_Physics", score);
+    }
+    
+    alert("Physics Quiz Submitted! Your Score is: " + score + " / " + questions.length); 
+    window.location.href = "index.html"; 
+}
+    </script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mathematics Quiz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="mobile-container">
+        <header class="sub-header">
+            <h3>Mathematics Quiz</h3>
+        </header>
+        
+        <div class="screen-view">
+            <div id="quiz-load-zone"></div>
+
+            <div class="quiz-actions">
+                <button class="btn-score" onclick="calculateScore()">SCORE</button>
+                <button class="btn-submit" onclick="submitAnswers()">Submit</button>
+            </div>
+        </div>
+
+        <nav class="bottom-nav">
+            <a href="quizzes.html" class="nav-btn">⬅️<br>Back</a>
+            <a href="index.html" class="nav-btn">🏠<br>Home</a>
+        </nav>
+    </div>
+
+    <script>
+        const questions = [
+            { q: "Solve for the variable x: 3x - 7 = 14", options: ["x = 5", "x = 7", "x = 9"], correct: 1 },
+            { q: "What is the calculated value of 7 cubed (7³)?", options: ["21", "49", "343"], correct: 2 },
+            { q: "What is the mathematical term for a triangle that has three unequal sides?", options: ["Isosceles", "Equilateral", "Scalene"], correct: 2 },
+            { q: "What is the exact square root of the value 225?", options: ["13", "15", "25"], correct: 1 },
+            { q: "Find the median value of the following statistical set: 3, 5, 8, 9, 10", options: ["4", "5", "8"], correct: 2 },
+            { q: "What is the formula used to calculate the area of a circle geometry?", options: ["πr²", "2πr", "πd"], correct: 0 },
+            { q: "What is the straight line distance running across a circle through its center point?", options: ["Radius", "Diameter", "Circumference"], correct: 1 },
+            { q: "If a die is rolled once, what is the probability of landing on an even number?", options: ["1/3", "1/2", "2/3"], correct: 1 },
+            { q: "In a right-angled triangle, what is the longest side opposite the 90-degree angle?", options: ["Adjacent side", "Opposite side", "Hypotenuse"], correct: 2 },
+            { q: "What is the prime factorization value of the composite number 12?", options: ["2 × 6", "3 × 4", "2 × 2 × 3"], correct: 2 }
+        ];
+
+        const container = document.getElementById('quiz-load-zone');
+        if (container) {
+            container.innerHTML = "";
+            questions.forEach((item, qIdx) => {
+                let choicesHTML = "";
+                item.options.forEach((opt, oIdx) => { 
+                    choicesHTML += "<label class='option-row' style='display:block; margin:8px 0; cursor:pointer;'><input type='radio' name='q_" + qIdx + "' value='" + oIdx + "'> " + opt + "</label>"; 
+                });
+                container.innerHTML += "<div class='question-block' style='background:#f9fafb; border:1px solid #e5e7eb; padding:12px; border-radius:8px; margin-bottom:12px;'><p><strong>Q" + (qIdx + 1) + ": " + item.q + "</strong></p>" + choicesHTML + "</div>";
+            });
+        }
+
+        function calculateScore() {
+            let score = 0;
+            questions.forEach((item, qIdx) => {
+                const choice = document.querySelector("input[name='q_" + qIdx + "']:checked");
+                if (choice && parseInt(choice.value) === item.correct) score++;
+            });
+            alert("Your Score: " + score + " / " + questions.length);
+        }
+
+         function submitAnswers() { 
+    let score = 0;
+    questions.forEach((item, qIdx) => {
+        const choice = document.querySelector("input[name='q_" + qIdx + "']:checked");
+        if (choice && parseInt(choice.value) === item.correct) score++;
+    });
+    
+    // Save to system browser memory storage
+    const oldHigh = localStorage.getItem("highScore_Mathematics") || 0;
+    if (score > parseInt(oldHigh)) {
+        localStorage.setItem("highScore_Mathematics", score);
+    }
+    
+    alert("Mathematics Quiz Submitted! Your Score is: " + score + " / " + questions.length); 
+    window.location.href = "index.html"; 
+}
+    </script>
+</body>
+</html>

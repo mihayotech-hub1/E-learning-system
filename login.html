@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Learning System - Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="mobile-container">
+        <header class="app-header" style="justify-content: center; text-align: center; border: none; margin-top: 40px;">
+            <div class="logo-area">
+                <h2 style="color: #1e3a8a; font-size: 24px;">E-Learning</h2>
+                <p>Secondary School System</p>
+            </div>
+        </header>
+
+        <div class="screen-view" style="padding: 24px;">
+            <!-- Login Form Wrapper Wrapper Box -->
+            <div class="login-box">
+                <h4 style="color: #374151; margin-bottom: 20px;">Student Login</h4>
+                
+                <div class="input-group">
+                    <label>Username / Email</label>
+                    <input type="text" id="login-user" placeholder="Enter student username">
+                </div>
+                
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="login-pass" placeholder="••••••••">
+                </div>
+                
+                <button class="btn-submit" style="width:100%; margin-top: 15px; padding: 14px;" onclick="handleLogin()">Sign In</button>
+                
+                <p class="login-hint">💡 Prototype Tip: Use username <strong>admin</strong> and password <strong>1234</strong> to enter.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simple authentication prototype processor
+        function handleLogin() {
+            const userField = document.getElementById("login-user").value.trim();
+            const passField = document.getElementById("login-pass").value.trim();
+            
+            if (userField === "admin" && passField === "1234") {
+                // Save session validation flags locally inside browser cache memory registers
+                localStorage.setItem("isLoggedIn", "true");
+                localStorage.setItem("studentName", "Alex"); // Mock username string
+                
+                alert("Login Successful! Welcome back.");
+                window.location.href = "index.html"; // Forward to dashboard
+            } else {
+                alert("Invalid Username or Password! Hint: Use admin & 1234");
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Chemistry Quiz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="mobile-container">
+        <header class="sub-header">
+            <h3>Chemistry Quiz</h3>
+        </header>
+        
+        <div class="screen-view">
+            <div id="quiz-load-zone"></div>
+
+            <div class="quiz-actions">
+                <button class="btn-score" onclick="calculateScore()">SCORE</button>
+                <button class="btn-submit" onclick="submitAnswers()">Submit</button>
+            </div>
+        </div>
+
+        <nav class="bottom-nav">
+            <a href="quizzes.html" class="nav-btn">⬅️<br>Back</a>
+            <a href="index.html" class="nav-btn">🏠<br>Home</a>
+        </nav>
+    </div>
+
+    <script>
+        const questions = [
+            { q: "What is the chemical symbol for the element Sodium?", options: ["S", "So", "Na"], correct: 2 },
+            { q: "What is the pH value of a completely neutral liquid solution?", options: ["1", "7", "14"], correct: 1 },
+            { q: "Which subatomic particles are found clustered inside the nucleus of an atom?", options: ["Protons and Neutrons", "Protons and Electrons", "Neutrons and Electrons"], correct: 0 },
+            { q: "What gas is produced when a reactive metal reacts with a dilute acid?", options: ["Oxygen", "Hydrogen", "Carbon dioxide"], correct: 1 },
+            { q: "What is the process called when a gas transforms directly into a solid state?", options: ["Evaporation", "Sublimation", "Deposition"], correct: 2 },
+            { q: "Which gas turns limewater milky when bubbled through it?", options: ["Nitrogen", "Oxygen", "Carbon dioxide"], correct: 2 },
+            { q: "What type of chemical bond involves the mutual sharing of electron pairs?", options: ["Covalent bond", "Ionic bond", "Metallic bond"], correct: 0 },
+            { q: "What is the common name for the chemical compound Sodium Chloride?", options: ["Baking soda", "Table salt", "Bleach"], correct: 1 },
+            { q: "Which element is the primary structural component of all organic compounds?", options: ["Hydrogen", "Oxygen", "Carbon"], correct: 2 },
+            { q: "What constitutes the process of oxidation in terms of electron transfer?", options: ["Gain of electrons", "Loss of electrons", "Sharing of electrons"], correct: 1 }
+        ];
+
+        const container = document.getElementById('quiz-load-zone');
+        if (container) {
+            container.innerHTML = "";
+            questions.forEach((item, qIdx) => {
+                let choicesHTML = "";
+                item.options.forEach((opt, oIdx) => { 
+                    choicesHTML += "<label class='option-row' style='display:block; margin:8px 0; cursor:pointer;'><input type='radio' name='q_" + qIdx + "' value='" + oIdx + "'> " + opt + "</label>"; 
+                });
+                container.innerHTML += "<div class='question-block' style='background:#f9fafb; border:1px solid #e5e7eb; padding:12px; border-radius:8px; margin-bottom:12px;'><p><strong>Q" + (qIdx + 1) + ": " + item.q + "</strong></p>" + choicesHTML + "</div>";
+            });
+        }
+
+        function calculateScore() {
+            let score = 0;
+            questions.forEach((item, qIdx) => {
+                const choice = document.querySelector("input[name='q_" + qIdx + "']:checked");
+                if (choice && parseInt(choice.value) === item.correct) score++;
+            });
+            alert("Your Score: " + score + " / " + questions.length);
+        }
+
+         function submitAnswers() { 
+    let score = 0;
+    questions.forEach((item, qIdx) => {
+        const choice = document.querySelector("input[name='q_" + qIdx + "']:checked");
+        if (choice && parseInt(choice.value) === item.correct) score++;
+    });
+    
+    // Save to system browser memory storage
+    const oldHigh = localStorage.getItem("highScore_Chemistry") || 0;
+    if (score > parseInt(oldHigh)) {
+        localStorage.setItem("highScore_Chemistry", score);
+    }
+    
+    alert("Chemistry Quiz Submitted! Your Score is: " + score + " / " + questions.length); 
+    window.location.href = "index.html"; 
+}
+    </script>
+</body>
+</html>

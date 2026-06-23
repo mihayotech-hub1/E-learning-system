@@ -1,0 +1,83 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Biology Quiz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="mobile-container">
+        <header class="sub-header">
+            <h3>Biology Quiz</h3>
+        </header>
+        
+        <div class="screen-view">
+            <div id="quiz-load-zone"></div>
+
+            <div class="quiz-actions">
+                <button class="btn-score" onclick="calculateScore()">SCORE</button>
+                <button class="btn-submit" onclick="submitAnswers()">Submit</button>
+            </div>
+        </div>
+
+        <nav class="bottom-nav">
+            <a href="quizzes.html" class="nav-btn">⬅️<br>Back</a>
+            <a href="index.html" class="nav-btn">🏠<br>Home</a>
+        </nav>
+    </div>
+
+    <script>
+        const questions = [
+            { q: "Which organelle is universally known as the powerhouse of the cell?", options: ["Nucleus", "Ribosome", "Mitochondria"], correct: 2 },
+            { q: "What chemical element green pigment captures sunlight during plant photosynthesis?", options: ["Chlorophyll", "Hemoglobin", "Carotene"], correct: 0 },
+            { q: "What structure or system transports manufactured food materials from plant leaves?", options: ["Xylem tissue", "Phloem tissue", "Stomata pores"], correct: 1 },
+            { q: "Which human blood cells are directly responsible for fighting pathogens?", options: ["Red blood cells", "White blood cells", "Platelets"], correct: 1 },
+            { q: "What is the primary site of nutrient absorption within the human digestive tract?", options: ["Stomach", "Small intestine", "Large intestine"], correct: 1 },
+            { q: "Which type of blood vessel carries oxygenated blood away from the heart?", options: ["Artery", "Vein", "Capillary"], correct: 0 },
+            { q: "What type of organism breaks down dead organic matter to recycle nutrients?", options: ["Producer", "Consumer", "Decomposer"], correct: 2 },
+            { q: "Which human organ is primarily responsible for filtering waste out of blood?", options: ["Liver", "Kidney", "Lungs"], correct: 1 },
+            { q: "What biochemical catalysts speed up metabolic reactions inside living organisms?", options: ["Hormones", "Enzymes", "Vitamins"], correct: 1 },
+            { q: "Which structural molecule carries the genetic codes for living organisms?", options: ["RNA", "ATP", "DNA"], correct: 2 }
+        ];
+
+        const container = document.getElementById('quiz-load-zone');
+        if (container) {
+            container.innerHTML = "";
+            questions.forEach((item, qIdx) => {
+                let choicesHTML = "";
+                item.options.forEach((opt, oIdx) => { 
+                    choicesHTML += "<label class='option-row' style='display:block; margin:8px 0; cursor:pointer;'><input type='radio' name='q_" + qIdx + "' value='" + oIdx + "'> " + opt + "</label>"; 
+                });
+                container.innerHTML += "<div class='question-block' style='background:#f9fafb; border:1px solid #e5e7eb; padding:12px; border-radius:8px; margin-bottom:12px;'><p><strong>Q" + (qIdx + 1) + ": " + item.q + "</strong></p>" + choicesHTML + "</div>";
+            });
+        }
+
+        function calculateScore() {
+            let score = 0;
+            questions.forEach((item, qIdx) => {
+                const choice = document.querySelector("input[name='q_" + qIdx + "']:checked");
+                if (choice && parseInt(choice.value) === item.correct) score++;
+            });
+            alert("Your Score: " + score + " / " + questions.length);
+        }
+
+       function submitAnswers() { 
+    let score = 0;
+    questions.forEach((item, qIdx) => {
+        const choice = document.querySelector("input[name='q_" + qIdx + "']:checked");
+        if (choice && parseInt(choice.value) === item.correct) score++;
+    });
+    
+    // Save to system browser memory storage
+    const oldHigh = localStorage.getItem("highScore_Biology") || 0;
+    if (score > parseInt(oldHigh)) {
+        localStorage.setItem("highScore_Biology", score);
+    }
+    
+    alert("Biology Quiz Submitted! Your Score is: " + score + " / " + questions.length); 
+    window.location.href = "index.html"; 
+}
+    </script>
+</body>
+</html>

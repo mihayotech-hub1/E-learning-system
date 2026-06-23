@@ -1,0 +1,277 @@
+* {
+    margin: 0;
+    padding: 0;
+     box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: blue;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Base Device Layout */
+ /* Smart Responsive Container Layout Rules */
+.mobile-container {
+    width: 100%;             /* Fills 100% of the monitor width on desktop */
+    max-width: 1200px;       /* Stops it from getting awkwardly wide on massive screens */
+    min-height: 100vh;       /* Stretches the page height to fit the full screen edge-to-edge */
+    background: #ffffff;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05); /* Softer drop shadow for flat screens */
+    border: none;            /* Removes the thick black phone frame casing */
+    border-radius: 0px;      /* Flattens the edges for a clean desktop monitor look */
+}
+
+.screen-view {
+    flex: 1;
+    padding: 16px;
+    overflow-y: auto;
+    padding-bottom: 75px;
+}
+
+/* Typography Headers */
+.app-header, .sub-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px;
+    border-bottom: 1px solid #f3f4f6;
+}
+.logo-area h3 { color: #1e3a8a; font-size: 18px; }
+.logo-area p { color: #6b7280; font-size: 11px; }
+
+/* Dashboard Cards */
+.hero-banner {
+    background: green;
+    padding: 16px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    border-left: 4px solid #2563eb;
+}
+.hero-banner h4 { color: #1e40af; margin-bottom: 4px; }
+.hero-banner p { font-size: 12px; color: #1e3a8a; }
+
+.menu-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Automatically makes 2-3 columns on PC, 1 column on phone! */
+    gap: 12px;
+    margin-top: 15px;
+}
+.menu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: cyan;
+    padding: 14px;
+    margin-bottom: 8px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #1f2937;
+    font-size: 14px;
+}
+.menu-item:hover { background: blue; }
+
+ 
+
+/* Subject Specific Color Themes */
+.notes-card {
+    padding: 24px 16px;
+    border-radius: 16px;
+    min-height: 420px;
+    position: relative;
+}
+.physics-bg { background-color: white; border: 1px solid #bfdbfe; }
+.chemistry-bg { background-color: green; border: 1px solid #bbf7d0; }
+.maths-bg { background-color: white; border: 1px solid #ffedd5; }
+.biology-bg { background-color: greeen; border: 1px solid #bbf7d0; }
+
+.notes-list { list-style: none; }
+.notes-list li { margin-bottom: 12px; color: #374151; font-size: 15px;}
+
+.page-count {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: bold;
+    color: #4b5563;
+}
+
+/* Quiz Interface Layout Elements */
+.quiz-select-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: green;
+    padding: 14px;
+    margin-bottom: 10px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #374151;
+}
+.radio-dot { width: 14px; height: 14px; border: 2px solid #9ca3af; border-radius: 50%; }
+
+.question-block { background: #f9fafb; border: 1px solid #e5e7eb; padding: 12px; border-radius: 8px; margin-bottom: 12px; }
+.question-text { font-size: 14px; margin-bottom: 8px; }
+.option-row { display: block; margin: 6px 0; font-size: 13px; cursor: pointer; }
+
+.quiz-actions { display: flex; gap: 8px; margin-top: 16px; }
+.quiz-actions button { flex: 1; padding: 12px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; }
+.btn-submit { background: #2563eb; color: white; }
+.btn-score { background: #e5e7eb; color: #1f2937; }
+
+/* Absolute Navigation Base Utility */
+.bottom-nav {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 65px;
+    background: #ffffff;
+    border-top: 1px solid #e5e7eb;
+    display: flex;
+    align-items: center;
+}
+.nav-btn {
+    flex: 1;
+    text-align: center;
+    text-decoration: none;
+    color: #6b7280;
+    font-size: 12px;
+    padding: 8px 0;
+}
+.nav-btn.active, .nav-btn:hover { color: blue; font-weight: bold; }
+.score-badge {
+    font-size: 11px;
+    background: #e5e7eb;
+    color: #4b5563;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-weight: bold;
+}/* Dashboard Overlay Overlay Styling Configuration Rules */
+.modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5); /* Dimmed out dark drop shadow look */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.modal-content {
+    background: white;
+    width: 85%;
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    text-align: left;
+}
+
+.modal-content h4 {
+    color: #1e3a8a;
+    font-size: 18px;
+    margin-bottom: 4px;
+    text-align: center;
+}
+
+.modal-subtext {
+    font-size: 12px;
+    color: #6b7280;
+    margin-bottom: 16px;
+    text-align: center;
+}
+
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px dashed #e5e7eb;
+    font-size: 14px;
+    color: #374151;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.modal-buttons button {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-close {
+    background: #2563eb;
+    color: white;
+}
+
+.btn-reset {
+    background: #ef4444;
+    color: white;
+}
+/* Utility class to instantly hide layout boxes on the canvas */
+.hidden {
+    display: none !important;
+}/* Login Panel Form Control Layout Fields */
+.login-box {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    margin-top: 20px;
+}
+
+.input-group {
+    margin-bottom: 16px;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #4b5563;
+    margin-bottom: 6px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+}
+
+.input-group input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+}
+
+.login-hint {
+    font-size: 11px;
+    color: #6b7280;
+    margin-top: 15px;
+    line-height: 1.4;
+    text-align: center;
+}
